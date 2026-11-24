@@ -1,3 +1,4 @@
+//Shows past purchases 
 export const Sales = async () => {
     const sales = await fetch("http://localhost:8088/orders").then(res => res.json())
 
