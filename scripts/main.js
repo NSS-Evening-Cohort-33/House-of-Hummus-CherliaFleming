@@ -1,5 +1,6 @@
 //Starts the app and renders the html
 import { FoodTruck } from "./FoodTruck.js"
+import { }
 
 const mainContainer = document.querySelector("#container")
 

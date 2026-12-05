@@ -24,4 +24,24 @@ export const setSideDish = (selectedSideDish) => {
     transientState.sideId = selectedSideDish
 }
 
-//change event listener for radio button selections
+//build PurchaseCombo component to save order purchased
+export const purchaseCombo = async () => {
+    
+//Check if all 3 food options are selected? 
+    if (transientState.entreeId && transientState.vegetableId && transientState.sideId) {
+
+//Send the object to local api POST Method | store as permanant state in local api
+await fetch("http://localhost:8088/purchases", {
+    method:"POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(transientState)
+})
+
+//reset state/ 3 ids | user choices should be cleared from transient state
+transientState.entreeId = null
+transientState.vegetableId = null
+transientState.sideId = null
+//re-render the page to show new receipt | represented HTML below monthly sales 
+document.dispatchEvent(new CustomEvent("PurchaseCreated"))
+}
+}
