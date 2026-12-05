@@ -3,8 +3,9 @@ import { FoodTruck } from "./FoodTruck.js"
 
 const mainContainer = document.querySelector("#container")
 
-const renderAllHTML = () => {
-    mainContainer.innerHTML = FoodTruck()
+//added async and await for main.js to receive FoodTruck promise
+const renderAllHTML = async () => {
+    mainContainer.innerHTML = await FoodTruck()
 }
 
 renderAllHTML()
