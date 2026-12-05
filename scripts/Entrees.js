@@ -2,9 +2,9 @@ import { setEntree } from "./TransientState.js"
 
 //change event listener for radio button selections; it listens for any change on the page 
 document.addEventListener("change", (event) => {
-    if (event.target.name === "entreeId") { 
+    if (event.target.name === "entree") { 
         //change the value from a string to a numbe and store it by adding parseInt()
-        setEntree(parseInt(event.target.entreeId))
+        setEntree(parseInt(event.target.value))
     }
 
 })

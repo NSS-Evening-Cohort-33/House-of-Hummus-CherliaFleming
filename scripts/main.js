@@ -1,6 +1,18 @@
 //Starts the app and renders the html
 import { FoodTruck } from "./FoodTruck.js"
-import { }
+import { purchaseCombo } from "./TransientState.js"
+
+//event listener to save the order when purchaseCombo button is clicked 
+document.addEventListener("click", (event) => {
+    if (event.target.id === "purchase") {
+        purchaseCombo()
+    }
+})
+
+//change event listener to re-render page after purchase is created
+document.addEventListener("PurchaseCreated", () => {
+    renderAllHTML()
+})
 
 const mainContainer = document.querySelector("#container")
 

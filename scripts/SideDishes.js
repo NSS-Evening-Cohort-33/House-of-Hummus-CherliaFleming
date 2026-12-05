@@ -2,9 +2,9 @@ import { setSideDish } from "./TransientState.js"
 
 //change event listener for radio button selections; it listens for any change on the page 
 document.addEventListener("change", (event) => {
-    if (event.target.name === "sideId") { 
+    if (event.target.name === "sideDish") { 
         //change the value from a string to a numbe and store it by adding parseInt()
-        setEntree(parseInt(event.sideId))
+        setSideDish(parseInt(event.target.value))
     }
     
 })

@@ -41,6 +41,7 @@ await fetch("http://localhost:8088/purchases", {
 transientState.entreeId = null
 transientState.vegetableId = null
 transientState.sideId = null
+
 //re-render the page to show new receipt | represented HTML below monthly sales 
 document.dispatchEvent(new CustomEvent("PurchaseCreated"))
 }
