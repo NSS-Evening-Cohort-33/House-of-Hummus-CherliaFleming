@@ -1,3 +1,15 @@
+import { setEntree } from "./TransientState.js"
+
+//change event listener for radio button selections; it listens for any change on the page 
+document.addEventListener("change", (event) => {
+    if (event.target.name === "entreeId") { 
+        //change the value from a string to a numbe and store it by adding parseInt()
+        setEntree(parseInt(event.target.entreeId))
+    }
+
+})
+
+
 //fetch the entrees from the api 
 export const Entrees = async () => {
     const response = await fetch("http://localhost:8088/entrees")
